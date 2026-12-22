@@ -1,4 +1,4 @@
-# MailPilot v2 — Precision Email Triage & Safe Cleanup
+# MailPilot — Precision Email Triage & Safe Cleanup
 
 MailPilot is a personal Gmail organization assistant that classifies inbox conversations, creates concise summaries, identifies potentially outdated messages, and helps users clean up their inbox through a permission-based review workflow.
 
@@ -51,7 +51,7 @@ The React client communicates with the Express API. The backend coordinates Gmai
 The architecture diagram is maintained as PlantUML source in [`architecture.puml`](architecture.puml). 
 
 ## MailPilot architecture
-![MailPilot v2 application architecture](architecture.svg)
+![MailPilot application architecture](architecture.svg)
 ### Screenshots
 
 Place these six screenshots in a folder named `screenshots` at the repository root.
