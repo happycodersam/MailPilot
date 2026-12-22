@@ -4,6 +4,16 @@ MailPilot is a personal Gmail organization assistant that classifies inbox conve
 
 It combines deterministic email rules with optional AI refinement, a protected-message policy, a review queue, and reversible Gmail actions. The goal is not to delete mail automatically, but to make inbox cleanup easier to understand and safer to perform.
 
+### Why I Built MailPilot
+
+I'm someone who likes keeping my Gmail inbox clean and organised. I usually go through my emails regularly, checking what's important, what needs attention, and what can be deleted. I like reviewing things myself and making sure my inbox doesn't turn into a mess.
+
+But with college, projects, deadlines and everything else piling up, I couldn't keep doing that as consistently as I used to. That's when I thought — why not build an agent that could take care of this for me?
+
+So, MailPilot was born. An agent that helps me stay on top of my emails, sorts through the clutter, identifies what matters and brings things to my attention without taking away my control over what gets deleted or kept.
+
+Basically, if I can't keep checking my inbox all the time, I'll have an agent do the sorting for me. **A clean inbox, without having to constantly maintain it myself.**
+
 > **Safety principle:** MailPilot does not permanently delete messages. Gmail changes require an explicit user action and confirmation. Protected messages are excluded from trash suggestions.
 
 ## Features
