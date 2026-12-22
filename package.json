@@ -1,0 +1,19 @@
+{
+  "name": "mailpilot-mern",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Precision Gmail classification, summary review queue, sorting, and permissioned cleanup (MERN)",
+  "scripts": {
+    "setup": "npm install && npm --prefix client install",
+    "build": "npm --prefix client run build",
+    "start": "node server/index.js",
+    "test": "node --test server/rules.test.js server/cleanup.test.js",
+    "check": "node --check server/index.js server/lib/constants.js server/lib/db.js server/lib/rules.js server/lib/cleanup.js server/lib/gmail.js server/lib/llm.js server/lib/job.js && node --check client/dist/assets/mailpilot.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.0.0",
+    "express": "^5.1.0",
+    "googleapis": "^160.0.0",
+    "mongoose": "^8.0.0"
+  }
+}
