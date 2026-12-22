@@ -1,0 +1,138 @@
+
+@startuml
+title MailPilot — Application Architecture
+left to right direction
+
+' Overall appearance
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontColor #25212A
+skinparam ArrowColor #C47B9A
+skinparam ArrowThickness 1.2
+skinparam packageStyle rectangle
+skinparam componentStyle rectangle
+skinparam roundcorner 0
+skinparam linetype ortho
+skinparam dpi 160
+
+' Global element styling
+skinparam rectangle {
+  BackgroundColor #F8F3F6
+  BorderColor #D9A9BE
+  FontColor #25212A
+}
+skinparam component {
+  BackgroundColor #F4EDF2
+  BorderColor #D9A9BE
+  FontColor #25212A
+}
+skinparam database {
+  BackgroundColor #EEF4FA
+  BorderColor #A9C2D8
+  FontColor #25212A
+}
+skinparam cloud {
+  BackgroundColor #F0F5F0
+  BorderColor #A9C6AE
+  FontColor #25212A
+}
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #C9B8C2
+  FontColor #25212A
+}
+skinparam actor {
+  FontColor #25212A
+  BorderColor #9D7890
+}
+
+actor User
+
+package "Client — React 19 + Vite" {
+  [MailPilot UI\nclient/src/main.jsx] as UI #FCEEF3
+  [Styles\nclient/src/style.css] as CSS #F8F1F5
+  [Review Queue] as Review #FCEEF3
+  [Inbox & Email Detail] as Inbox #FCEEF3
+  [Rules & Sorting] as RulesUI #FCEEF3
+  [Classifier Sandbox] as Sandbox #FCEEF3
+  [Activity & Undo] as ActivityUI #FCEEF3
+  [Safety & Settings] as SettingsUI #FCEEF3
+
+  UI ..> CSS : styled by
+  UI --> Review
+  UI --> Inbox
+  UI --> RulesUI
+  UI --> Sandbox
+  UI --> ActivityUI
+  UI --> SettingsUI
+}
+
+package "Backend — Node.js + Express" {
+  [Express API\nserver/index.js] as API #EAF1FA
+  [Gmail Integration\nserver/lib/gmail.js] as GmailLib #EAF1FA
+  [Sync Job\nserver/lib/job.js] as Job #EAF1FA
+  [Deterministic Rules\nserver/lib/rules.js] as RuleEngine #EAF1FA
+  [AI Provider Layer\nserver/lib/llm.js] as LLM #EAF1FA
+  [Cleanup & Safety\nserver/lib/cleanup.js] as Cleanup #EAF1FA
+  [Constants & Policy\nserver/lib/constants.js] as Constants #EAF1FA
+
+  API --> GmailLib
+  API --> Job
+  API --> Cleanup
+  API --> RuleEngine
+  API --> LLM
+  API --> Constants
+  Job --> GmailLib
+  Job --> RuleEngine
+  Job --> LLM
+  Cleanup --> Constants
+  RuleEngine --> Constants
+}
+
+database "MongoDB\nMongoose models" as DB {
+  [Emails & classifications] as Emails #EDF5FC
+  [OAuth token record] as Tokens #EDF5FC
+  [User rules] as UserRules #EDF5FC
+  [Settings & safety policy] as UserSettings #EDF5FC
+  [Activity & undo records] as Logs #EDF5FC
+}
+
+cloud "Google Gmail API" as Google #EEF6F0
+
+cloud "AI provider options" as Providers #F5F2FA {
+  [Local Ollama] as Ollama #EAF4EC
+  [Gemini API] as Gemini #F1EDFA
+  [OpenAI-compatible API] as OpenAI #F1EDFA
+}
+
+User --> UI : Uses application
+UI --> API : HTTP / JSON API
+API --> DB : Read / write
+
+GmailLib <--> Google : OAuth + Gmail API
+
+LLM --> Ollama : Local HTTP\n127.0.0.1:11434
+LLM --> Gemini : HTTPS\nwhen configured
+LLM --> OpenAI : HTTPS\nwhen configured
+
+Job --> Emails : Upsert metadata\nand classifications
+API --> Tokens : OAuth token record
+API --> UserRules : Rule CRUD
+API --> UserSettings : Settings CRUD
+API --> Logs : Actions, results,\nundo history
+Cleanup --> Emails : Build review buckets
+Cleanup --> Logs : Record cleanup actions
+
+note bottom of API
+All Gmail modifications require
+an explicit preview and confirmation.
+end note
+
+note bottom of LLM
+Provider selection is configurable.
+Auto mode prefers configured cloud keys;
+otherwise it falls back to Ollama.
+end note
+
+@enduml
